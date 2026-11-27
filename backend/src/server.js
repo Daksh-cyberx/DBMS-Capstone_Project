@@ -10,7 +10,7 @@ async function start() {
     await checkMySQL();
     console.log("MySQL connected");
     await connectMongo();
-    app.listen(PORT, () => console.log(`Smart Office API listening on http://localhost:${PORT}`));
+    app.listen(PORT, "0.0.0.0", () => console.log(`Smart Office API listening on port ${PORT}`));
   } catch (error) {
     console.error("Database connection failed:", error);
     await mysqlPool.end().catch(() => {});
